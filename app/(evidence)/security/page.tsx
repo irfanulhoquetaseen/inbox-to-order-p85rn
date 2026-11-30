@@ -44,7 +44,7 @@ const THREATS: Threat[] = [
   },
   {
     threat: "XSS / untrusted model output",
-    control: "All chat, audit and prompt text is rendered as React text nodes (no dangerouslySetInnerHTML). CSP restricts scripts; replies are composed from templates + verified data.",
+    control: "All chat, audit and prompt text is rendered as React text nodes (no raw-HTML injection APIs). CSP restricts scripts; replies are composed from templates + verified data.",
     test: "tests/security.test.ts › text-only rendering",
     match: "xss",
   },

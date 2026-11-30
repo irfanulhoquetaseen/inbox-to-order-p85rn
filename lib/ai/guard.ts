@@ -1,4 +1,3 @@
-import "server-only";
 // In-memory rate limits (per serverless instance): per IP and global.
 const ipHits = new Map<string, number[]>();
 let globalHits: number[] = [];

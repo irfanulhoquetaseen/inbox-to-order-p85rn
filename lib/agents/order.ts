@@ -146,7 +146,8 @@ export function applyBuyerTurn(ws: Workspace, conversationId: string, text: stri
   const ctxVariant = d0?.lines[0] ? variantById(d0.lines[0].variantId) : ctx.selectedVariant ? variantById(ctx.selectedVariant) : undefined;
   const resolved = interp.items.map((it) => {
     let item = { product: PRODUCTS.some((p) => p.id === it.product) ? it.product : null, color: it.color, size: it.size };
-    if (!item.product && (item.color || item.size) && ctxVariant) item.product = ctxVariant.productId;
+    // Borrow the context product only if that yields a real catalog match
+    if (!item.product && (item.color || item.size) && ctxVariant && resolveVariants({ ...item, product: ctxVariant.productId }).length) item.product = ctxVariant.productId;
     let cands = resolveVariants(item);
     if (cands.length > 1 && ctxVariant && ["adjust_draft", "accept_alternative"].includes(interp.intent) && !item.color) {
       const narrowed = cands.filter((v) => v.attrs.color === ctxVariant.attrs.color);
@@ -203,13 +204,14 @@ export function applyBuyerTurn(ws: Workspace, conversationId: string, text: stri
     case "purchase": case "adjust_draft": case "accept_alternative": {
       // Lines from items; bare "give me one" → previously discussed SKU
       let picks = resolved;
-      if (!picks.some((p) => p.cands.length)) {
+      const namedSomething = resolved.some((p) => p.item.product || p.item.color || p.item.size);
+      if (!namedSomething && !picks.some((p) => p.cands.length)) {
         const discussed = [...new Set(ctx.discussedVariants)];
         if (discussed.length === 1 || ctx.selectedVariant && discussed.length <= 1) {
           const vid = ctx.selectedVariant ?? discussed[0];
           picks = [{ item: { product: null, color: null, size: null }, cands: [variantById(vid)!], qty: resolved[0]?.qty ?? 1 }];
         } else if (discussed.length > 1) {
-          return { reply: reply(`${L(lang, "কোনটি নেবেন?", "Which one would you like?")}\n${discussed.map((v) => `• ${variantLabel(v, lang)}`).join("\n")}`, { quickReplies: discussed.map((v) => variantLabel(v, "bn")) }), intent: interp.intent, handoff: false };
+          return { reply: reply(`${L(lang, "কোনটি নেবেন?", "Which one would you like?")}\n${discussed.map((v) => `• ${variantLabel(v, lang)}`).join("\n")}`, { quickReplies: discussed.map((v) => `${variantLabel(v, "bn")} ${bnDigits(resolved[0]?.qty ?? 1)}টা দিন`) }), intent: interp.intent, handoff: false };
         }
       }
       const ambiguous = picks.find((p) => p.cands.length !== 1);
@@ -217,7 +219,7 @@ export function applyBuyerTurn(ws: Workspace, conversationId: string, text: stri
         const pid = ambiguous?.cands[0]?.productId ?? ambiguous?.item.product ?? undefined;
         const options = inStockList(ws, lang, pid ?? undefined);
         ctx.pendingQuestion = "variant";
-        return { reply: reply(`${L(lang, "কোন রং আর সাইজটি চান? এখন স্টকে আছে:", "Which colour and size? In stock now:")}\n${options.join("\n")}`, { quickReplies: VARIANTS.filter((v) => (!pid || v.productId === pid) && (ws.stock[v.id] ?? 0) > 0).map((v) => `${variantLabel(v.id, "bn")} একটা দিন`) }), intent: interp.intent, handoff: false };
+        return { reply: reply(`${L(lang, "কোন রং আর সাইজটি চান? এখন স্টকে আছে:", "Which colour and size? In stock now:")}\n${options.join("\n")}`, { quickReplies: VARIANTS.filter((v) => (!pid || v.productId === pid) && (ws.stock[v.id] ?? 0) > 0).map((v) => `${variantLabel(v.id, "bn")} ${bnDigits(ambiguous?.qty ?? 1)}টা দিন`) }), intent: interp.intent, handoff: false };
       }
       const newLines: DraftLine[] = picks.map((p) => ({ variantId: p.cands[0].id, qty: p.qty ?? 1, sourceMessageId: buyerMsg.id }));
       const resellerCode = RESELLERS.find((r) => new RegExp(`\\b${r.code}\\b`, "i").test(text))?.code;

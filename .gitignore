@@ -6,3 +6,7 @@ node_modules
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+eval-results.json
+test-results.txt

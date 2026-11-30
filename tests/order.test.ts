@@ -177,3 +177,34 @@ test("reseller commission attached at approval (10% of subtotal)", () => {
   const r = approveDraft(ws, d.id, d.revision, "T");
   assert.ok(r.ok); if (r.ok) { assert.equal(r.order.subtotal, 1580); assert.equal(r.order.commission, 158); assert.equal(r.order.total, 1700); }
 });
+
+test("review fix: impossible colour/size for context product asks instead of silently picking another item", () => {
+  const ws = fixtureWorkspace("r1");
+  say(ws, "tote ache?");
+  say(ws, "kalo L din");
+  const d = activeDraft(ws, C);
+  assert.ok(!d || d.lines.every((l) => l.variantId !== "NATURAL-ONE"));
+  say(ws, "black XL din");
+  assert.ok(!activeDraft(ws, C) || activeDraft(ws, C)!.lines.every((l) => l.variantId !== "NATURAL-ONE"));
+});
+
+test("review fix: after an order, a new purchase is not swallowed as the memory answer", () => {
+  const ws = fixtureWorkspace("r2");
+  runDemo(ws);
+  const d = activeDraft(ws, C)!;
+  assert.ok(approveDraft(ws, d.id, d.revision, "T").ok);
+  say(ws, "navy L ekta din");
+  const d2 = activeDraft(ws, C)!;
+  assert.ok(d2); assert.equal(d2.lines[0].variantId, "NAVY-L");
+  assert.equal(ws.buyerMemory.length, 0);
+});
+
+test("review fix: memory opt-in chip stores only size/zone/last ref", () => {
+  const ws = fixtureWorkspace("r3");
+  runDemo(ws);
+  const d = activeDraft(ws, C)!;
+  approveDraft(ws, d.id, d.revision, "T");
+  say(ws, "হ্যাঁ, মনে রাখুন");
+  assert.equal(ws.buyerMemory.length, 1);
+  assert.deepEqual(Object.keys(ws.buyerMemory[0]).sort(), ["conversationId", "expiresAt", "lastOrderRef", "preferredSize", "savedAt", "zone"]);
+});

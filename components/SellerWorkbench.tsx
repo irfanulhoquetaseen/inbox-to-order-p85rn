@@ -40,7 +40,8 @@ export default function SellerWorkbench() {
   }
   async function edit(e: Parameters<typeof sellerEditDraft>[3]) {
     if (!shown) return;
-    try { const d = await mutate((w) => sellerEditDraft(w, shown.id, shown.revision, e, newTraceId())); setOpenRev({ id: d.id, rev: d.revision }); setNotice({ kind: "", text: "" }); }
+    if (stale) { setNotice({ kind: "error", text: "Load the latest revision before editing." }); return; }
+    try { const d = await mutate((w) => sellerEditDraft(w, shown.id, viewingRev ?? shown.revision, e, newTraceId())); setOpenRev({ id: d.id, rev: d.revision }); setNotice({ kind: "", text: "" }); }
     catch (err) { setNotice({ kind: "error", text: (err as Error).message }); }
   }
 

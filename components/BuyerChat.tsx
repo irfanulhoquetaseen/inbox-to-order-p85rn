@@ -43,6 +43,7 @@ export default function BuyerChat() {
     if (!t.trim() || busy) return;
     setBusy(true); setText("");
     try { const r = await runBuyerTurn(mutate, convId, t); setLastMode(r.mode === "live" ? "Live AI" : `Rules${r.reason ? ` (${r.reason})` : ""}`); }
+    catch { setText(t); setLastMode("Error — message not saved, please retry"); }
     finally { setBusy(false); }
   }
   const en = lang === "en";
