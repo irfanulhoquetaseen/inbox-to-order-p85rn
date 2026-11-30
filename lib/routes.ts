@@ -1,0 +1,22 @@
+export interface RouteInfo { href: string; label: string; purpose: string; group: "demo" | "studio" | "evidence" }
+export const ROUTES: RouteInfo[] = [
+  { href: "/", label: "Home", purpose: "Value proposition, 90-second demo button, judge checklist", group: "demo" },
+  { href: "/app", label: "App", purpose: "Product intro and seller workbench entry", group: "demo" },
+  { href: "/demo-user", label: "Buyer chat", purpose: "Mobile buyer chat (Messenger/WhatsApp tabs) with fixture buttons", group: "demo" },
+  { href: "/demo-admin", label: "Seller workbench", purpose: "Inbox, draft card, stock chips, approve with exact reasons", group: "demo" },
+  { href: "/admin", label: "Admin", purpose: "Orders, stock, Insights brief, automations, export/reset/delete", group: "demo" },
+  { href: "/studio", label: "Studio", purpose: "Tier-2 agent modules", group: "studio" },
+  { href: "/studio/live", label: "Live sale", purpose: "Live-comment claim queue and waitlist", group: "studio" },
+  { href: "/studio/content", label: "Content", purpose: "Grounded Bangla/English posts from catalog truth", group: "studio" },
+  { href: "/studio/payments", label: "Payments", purpose: "bKash/Nagad text → masked possible match → seller marks paid", group: "studio" },
+  { href: "/studio/courier", label: "Courier", purpose: "Courier booking drafts and CSV export", group: "studio" },
+  { href: "/studio/resellers", label: "Resellers", purpose: "Reseller codes and commission ledger", group: "studio" },
+  { href: "/audit", label: "Audit", purpose: "Every agent/seller action with safe before/after fields", group: "evidence" },
+  { href: "/data", label: "Data", purpose: "Schema, synthetic dataset, KB, memory, retention, data flow", group: "evidence" },
+  { href: "/security", label: "Security", purpose: "Threat model with controls and test evidence", group: "evidence" },
+  { href: "/architecture", label: "Architecture", purpose: "Agent diagram, agent cards, deployed mode, roadmap", group: "evidence" },
+  { href: "/presentation", label: "Presentation", purpose: "90-second guided demo with step buttons", group: "evidence" },
+  { href: "/pitchdeck", label: "Pitch deck", purpose: "Problem, persona, solution, business model hypothesis", group: "evidence" },
+  { href: "/documentation", label: "Docs", purpose: "Setup, env names, schema, tests, eval results, limits", group: "evidence" },
+  { href: "/prompt", label: "Prompt", purpose: "Exact master prompt text (or 'exact source outstanding')", group: "evidence" },
+];
