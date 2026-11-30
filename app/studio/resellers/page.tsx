@@ -1,4 +1,5 @@
 "use client";
+import PageHeader from "@/components/PageHeader";
 import { useWorkspace } from "@/components/useWorkspace";
 import ResetButton from "@/components/ResetButton";
 import { RESELLERS, bdt } from "@/lib/domain";
@@ -9,7 +10,7 @@ export default function ResellersPage() {
   const ledger = ws ? resellerLedger(ws) : { rows: [], totals: [] };
   return (
     <div className="container">
-      <div className="spread"><h1>Reseller Agent <span className="chip">Rules</span></h1><ResetButton /></div>
+      <PageHeader eyebrowEn="Studio · Rules mode" eyebrowBn="স্টুডিও · রুলস মোড" en="Reseller Agent" bn="রিসেলার এজেন্ট" actions={<ResetButton />} />
       <p className="muted small">Commission = round(subtotal × rate), fixed when the seller approves the order. Delivery fee is not commissioned.</p>
       <div className="grid-2">
         <div className="card">

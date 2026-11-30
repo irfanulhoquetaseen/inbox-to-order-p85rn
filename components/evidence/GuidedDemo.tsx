@@ -72,21 +72,24 @@ export default function GuidedDemo() {
     <div className="grid-2">
       <div className="grid">
         {STEPS.map((s) => (
-          <div className="card" key={s.n}>
+          <div className={`card demo-step${log[s.n] ? " done" : ""}`} key={s.n}>
+            <span className="n" aria-hidden="true">{s.n}</span>
+            <div style={{ minWidth: 0 }}>
             <div className="spread">
-              <strong>{s.n}. {s.title}</strong>
+              <strong>{s.title}</strong>
               <button className={`btn small ${s.kind === "reset" ? "danger" : s.kind === "approve" ? "secondary" : ""}`} disabled={!ws || busy !== null} onClick={() => run(s)}>
                 {busy === s.n ? "Running…" : s.kind === "reset" ? "Reset" : s.kind === "approve" ? "Approve" : "Send"}
               </button>
             </div>
-            {s.text ? <p lang="bn" style={{ margin: "6px 0" }}>“{s.text}”</p> : null}
-            <p className="small"><span className="muted">Expected:</span> {s.expected}</p>
-            {log[s.n] ? <p className="small notice ok" style={{ margin: 0 }}>{log[s.n]}</p> : null}
+            {s.text ? <p lang="bn" style={{ margin: "6px 0", fontSize: 17, fontWeight: 500 }}>“{s.text}”</p> : null}
+            <p className="small" style={{ marginBottom: 8 }}><span className="muted">Expected:</span> {s.expected}</p>
+            {log[s.n] ? <p className="small notice ok" role="status" style={{ margin: 0 }}>{log[s.n]}</p> : null}
+            </div>
           </div>
         ))}
       </div>
       <div>
-        <div className="card" style={{ position: "sticky", top: 56 }}>
+        <div className="card" style={{ position: "sticky", top: 72 }}>
           <h2 style={{ marginTop: 0 }}>Observed state</h2>
           {!ws ? <p className="muted">Loading workspace…</p> : (
             <>

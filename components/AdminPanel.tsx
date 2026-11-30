@@ -40,12 +40,12 @@ export default function AdminPanel() {
       </div>
 
       <section className="card">
-        <div className="spread"><h2 style={{ margin: 0 }}>Insights brief</h2><span className="chip">Rules · numbers computed in code</span></div>
+        <div className="card-head"><h2>{en ? "Insights brief" : "ইনসাইট সারাংশ"}</h2><span className="chip">Rules · numbers computed in code</span></div>
         <p>{en ? ins.briefEn : ins.briefBn}</p>
-        <div className="grid-3">
-          <div><div className="muted small">Sales (all orders)</div><strong>{bdt(ins.salesTotal)}</strong> · {ins.orderCount} orders</div>
-          <div><div className="muted small">Pending drafts</div><strong>{ins.pendingDrafts}</strong></div>
-          <div><div className="muted small">Unpaid orders</div><strong>{ins.unpaidOrders}</strong></div>
+        <div className="grid-3" style={{ margin: "12px 0" }}>
+          <div className="stat"><span className="label">{en ? "Sales (all orders)" : "বিক্রি (সব অর্ডার)"} · {ins.orderCount}</span><span className="value">{bdt(ins.salesTotal)}</span></div>
+          <div className="stat"><span className="label">{en ? "Pending drafts" : "অপেক্ষমাণ ড্রাফট"}</span><span className="value">{ins.pendingDrafts}</span></div>
+          <div className="stat"><span className="label">{en ? "Unpaid orders" : "বকেয়া অর্ডার"}</span><span className="value">{ins.unpaidOrders}</span></div>
         </div>
         {ins.lowStock.length > 0 && <p className="small">Low stock: {ins.lowStock.map((l) => <span key={l.variantId} className="chip amber" style={{ marginRight: 4 }}>{l.variantId}: {l.stock}</span>)}</p>}
         {ins.topQuestions.length > 0 && <p className="small">Top questions: {ins.topQuestions.map((q) => `${q.topic} (${q.count})`).join(", ")}</p>}
@@ -54,12 +54,12 @@ export default function AdminPanel() {
 
       <div className="grid-2">
         <section className="card">
-          <h2 style={{ marginTop: 0 }}>Stock</h2>
+          <h2 style={{ marginTop: 0 }}>{en ? "Stock" : "স্টক"}</h2>
           <div className="table-wrap"><table><thead><tr><th>SKU</th><th>Item</th><th>Price</th><th>Stock</th></tr></thead>
             <tbody>{VARIANTS.map((v) => <tr key={v.id}><td>{v.id}</td><td>{variantLabel(v.id, lang)}</td><td>{bdt(v.price)}</td><td><span className={`chip ${ws.stock[v.id] > 1 ? "green" : ws.stock[v.id] === 1 ? "amber" : "red"}`}>{ws.stock[v.id]}</span></td></tr>)}</tbody></table></div>
         </section>
         <section className="card">
-          <h2 style={{ marginTop: 0 }}>Automations</h2>
+          <h2 style={{ marginTop: 0 }}>{en ? "Automations" : "অটোমেশন"}</h2>
           <p className="small muted">All toggles are audited. No automation messages a buyer without seller approval — they create drafts in the outbox.</p>
           {(Object.keys(AUTOMATION_LABELS) as (keyof Automations)[]).map((k) => (
             <label key={k} className="row" style={{ fontWeight: 400, marginBottom: 6 }}>
@@ -82,7 +82,7 @@ export default function AdminPanel() {
       </div>
 
       <section className="card">
-        <h2 style={{ marginTop: 0 }}>Orders</h2>
+        <h2 style={{ marginTop: 0 }}>{en ? "Orders" : "অর্ডার"}</h2>
         <div className="table-wrap"><table>
           <thead><tr><th>Ref</th><th>Created</th><th>Items</th><th>Subtotal</th><th>Delivery</th><th>Total</th><th>Commission</th><th>Payment</th><th>Fulfillment</th></tr></thead>
           <tbody>{[...ws.orders].reverse().map((o) => (
@@ -95,7 +95,7 @@ export default function AdminPanel() {
       </section>
 
       <section className="card">
-        <h2 style={{ marginTop: 0 }}>Your data</h2>
+        <h2 style={{ marginTop: 0 }}>{en ? "Your data" : "আপনার ডেটা"}</h2>
         <p className="small muted">The seller owns this workspace. It lives in this browser&apos;s IndexedDB; nothing is stored on our server.</p>
         <div className="row">
           <button className="btn secondary small" onClick={() => download(`workspace-${ws.sessionId}.json`, JSON.stringify(ws, null, 2), "application/json")}>Export workspace JSON</button>

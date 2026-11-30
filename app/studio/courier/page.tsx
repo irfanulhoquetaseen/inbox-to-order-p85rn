@@ -1,4 +1,5 @@
 "use client";
+import PageHeader from "@/components/PageHeader";
 import { useState } from "react";
 import { useWorkspace } from "@/components/useWorkspace";
 import ResetButton from "@/components/ResetButton";
@@ -23,7 +24,7 @@ export default function CourierPage() {
 
   return (
     <div className="container">
-      <div className="spread"><h1>Courier Agent <span className="chip">Rules</span></h1><ResetButton /></div>
+      <PageHeader eyebrowEn="Studio · Rules mode" eyebrowBn="স্টুডিও · রুলস মোড" en="Courier Agent" bn="কুরিয়ার এজেন্ট" actions={<ResetButton />} />
       <p className="muted small">Booking drafts only. COD = 0 if paid, otherwise order total. Weight: kurti 0.3 kg, tote 0.2 kg per unit.</p>
       <p><span className="chip amber">Real courier APIs (Pathao, Steadfast, RedX) — roadmap</span></p>
       {msg && <p className="notice ok">{msg}</p>}

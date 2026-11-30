@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
 import { TEST_RESULTS } from "@/lib/results";
 
@@ -67,7 +68,7 @@ function evidence(match: string): { label: string; cls: string } {
 export default function SecurityPage() {
   return (
     <div className="container">
-      <h1>Security and threat model</h1>
+      <PageHeader eyebrowEn="Governance" eyebrowBn="গভর্ন্যান্স" en="Security and threat model" bn="নিরাপত্তা ও ঝুঁকি মডেল" />
       <p className="muted">
         The AI never decides alone: it interprets, a deterministic Validator checks, and the seller approves. Below is each
         threat, the control in the code, and the unit test that exercises it.

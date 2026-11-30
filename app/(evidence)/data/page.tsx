@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
 import { ALIASES, COLOR_LABEL, DELIVERY_FEE, KB, PRODUCTS, RESELLERS, VARIANTS, ZONE_AREAS, bdt, variantLabel } from "@/lib/domain";
 
@@ -33,7 +34,7 @@ Workspace { sessionId, version, stock {variantId: n}, conversations[], drafts[],
 export default function DataPage() {
   return (
     <div className="container">
-      <h1>Data, memory and privacy</h1>
+      <PageHeader eyebrowEn="Governance" eyebrowBn="গভর্ন্যান্স" en="Data, memory and privacy" bn="ডেটা, মেমরি ও গোপনীয়তা" />
       <p className="muted">
         Everything shown here is fictional demo data for the shop Naksha Studio (নকশা স্টুডিও). All money is integer BDT.
         The assistant may only answer from this verified data.

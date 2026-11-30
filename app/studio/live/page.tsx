@@ -1,4 +1,5 @@
 "use client";
+import PageHeader from "@/components/PageHeader";
 import { useMemo, useState } from "react";
 import { useWorkspace } from "@/components/useWorkspace";
 import ResetButton from "@/components/ResetButton";
@@ -35,7 +36,7 @@ export default function LivePage() {
 
   return (
     <div className="container">
-      <div className="spread"><h1>Live Sale Agent <span className="chip">Rules</span></h1><ResetButton /></div>
+      <PageHeader eyebrowEn="Studio · Rules mode" eyebrowBn="স্টুডিও · রুলস মোড" en="Live Sale Agent" bn="লাইভ সেল এজেন্ট" actions={<ResetButton />} />
       <p className="notice">No stock is reserved before seller approval. The queue below is a projection against current stock.</p>
       <div className="grid-2" style={{ marginTop: 12 }}>
         <div className="card">

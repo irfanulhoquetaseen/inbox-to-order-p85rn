@@ -1,4 +1,5 @@
 "use client";
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { useWorkspace } from "@/components/useWorkspace";
 import ResetButton from "@/components/ResetButton";
@@ -24,7 +25,7 @@ export default function ContentPage() {
 
   return (
     <div className="container">
-      <div className="spread"><h1>Content Agent <span className="chip">Rules</span></h1><ResetButton /></div>
+      <PageHeader eyebrowEn="Studio · Rules mode" eyebrowBn="স্টুডিও · রুলস মোড" en="Content Agent" bn="কনটেন্ট এজেন্ট" actions={<ResetButton />} />
       <p className="muted small">Templates use only catalog prices and variants currently in stock. No fake scarcity, reviews or unverified claims.</p>
       <div className="grid-2">
         <div className="card">

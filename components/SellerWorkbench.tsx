@@ -10,7 +10,7 @@ import { newTraceId } from "@/lib/audit";
 import { VARIANTS, bdt, variantLabel, type Draft } from "@/lib/domain";
 
 export default function SellerWorkbench() {
-  const { ws, mutate, lang, setLang, ai } = useWorkspace();
+  const { ws, mutate, lang, ai } = useWorkspace();
   const [convId, setConvId] = useState("c-messenger");
   const [notice, setNotice] = useState<{ kind: "ok" | "error" | ""; text: string }>({ kind: "", text: "" });
   const [reply, setReply] = useState("");
@@ -47,20 +47,19 @@ export default function SellerWorkbench() {
 
   return (
     <div>
-      <div className="spread" style={{ marginBottom: 8 }}>
-        <div className="row"><span className="chip">{ai.mode === "live" ? "Live AI" : "Rules mode"}</span><span className="chip">This browser&apos;s demo (IndexedDB)</span></div>
-        <div className="row"><button className="btn ghost small" onClick={() => setLang(en ? "bn" : "en")}>{en ? "বাংলা" : "English"}</button><ResetButton /></div>
+      <div className="spread" style={{ marginBottom: 16 }}>
+        <div className="row"><span className={`chip ${ai.mode === "live" ? "blue" : ""}`}>{ai.mode === "live" ? "Live AI" : "Rules mode"}</span><span className="chip">This browser&apos;s demo (IndexedDB)</span></div>
+        <ResetButton />
       </div>
-      <div style={{ display: "grid", gap: 16, gridTemplateColumns: "minmax(0,1fr)" }} className="wb">
-        <style>{`@media (min-width: 1000px){ .wb { grid-template-columns: 240px minmax(0,1fr) minmax(0,1.1fr) !important; } }`}</style>
+      <div className="wb">
         <aside aria-label="Inbox" className="grid" style={{ alignContent: "start" }}>
-          <h2 style={{ margin: 0 }}>{en ? "Inbox" : "ইনবক্স"}</h2>
+          <h2 style={{ margin: 0, fontSize: 17 }}>{en ? "Inbox" : "ইনবক্স"}</h2>
           {ws.conversations.map((c) => {
             const d = activeDraft(ws, c.id);
             return (
               <button key={c.id} className="inbox-item" aria-current={c.id === convId} onClick={() => { setConvId(c.id); setOpenRev(null); setNotice({ kind: "", text: "" }); }}>
-                <strong>{c.label}</strong>
-                <div className="small muted" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.messages.at(-1)?.text ?? "No messages"}</div>
+                <strong className="truncate" style={{ display: "block" }}>{c.label}</strong>
+                <div className="small muted truncate">{c.messages.at(-1)?.text ?? "No messages"}</div>
                 <div className="row" style={{ marginTop: 4 }}>
                   {c.needsReview && <span className="chip red">needs review</span>}
                   {d && <span className={`chip ${d.status === "ready" ? "green" : "amber"}`}>draft · {d.status}</span>}
@@ -71,12 +70,12 @@ export default function SellerWorkbench() {
           <Link href="/demo-user" className="small">→ Buyer view</Link>
         </aside>
 
-        <section aria-label="Conversation" className="card" style={{ maxHeight: 640, overflowY: "auto" }}>
-          <h2 style={{ marginTop: 0 }}>{conv.label}</h2>
+        <section aria-label="Conversation" className="card wb-panel">
+          <h2 style={{ marginTop: 0, fontSize: 17 }}>{conv.label}</h2>
           {conv.messages.length === 0 && <p className="muted small">No messages yet — send some from the <Link href="/demo-user">buyer chat</Link>.</p>}
-          <div className="grid" style={{ gap: 6 }}>
+          <div className="convo">
             {conv.messages.map((m) => (
-              <div key={m.id} className={`bubble ${m.role}`} style={{ maxWidth: "100%" }}>
+              <div key={m.id} className={`bubble ${m.role}`}>
                 {m.text}
                 <div className="meta"><ModeBadge m={m} />{m.agent && <span>{m.agent}</span>}{m.kbRefs.map((k) => <span key={k} className="chip blue">{k}</span>)}</div>
               </div>
@@ -90,7 +89,7 @@ export default function SellerWorkbench() {
         </section>
 
         <section aria-label="Draft" className="card">
-          <div className="spread"><h2 style={{ margin: 0 }}>{en ? "Order draft" : "অর্ডার ড্রাফট"}</h2>
+          <div className="card-head"><h2 style={{ fontSize: 17 }}>{en ? "Order draft" : "অর্ডার ড্রাফট"}</h2>
             {shown && <span className={`chip ${shown.status === "ready" || shown.status === "confirmed" ? "green" : shown.status === "blocked" ? "red" : "amber"}`}>{shown.status} · revision {shown.revision}</span>}</div>
           {!shown && <p className="muted small">No draft yet. Purchase intent in this conversation creates an editable draft here.</p>}
           {shown && (
@@ -121,7 +120,7 @@ export default function SellerWorkbench() {
                   })}
                 </tbody>
               </table></div>
-              <div className={shown.changedFields.includes("zone") ? "changed" : undefined} style={{ marginTop: 8 }}>
+              <div className={shown.changedFields.includes("zone") ? "changed row" : "row"} style={{ marginTop: 12, padding: 4, borderRadius: 8 }}>
                 <label htmlFor="zone">Zone</label>{" "}
                 <select id="zone" value={shown.zone ?? ""} disabled={shown.status === "confirmed"} onChange={(e) => edit({ zone: e.target.value as "inside" | "outside" })}>
                   <option value="" disabled>unknown</option><option value="inside">Inside Dhaka (BDT 70)</option><option value="outside">Outside Dhaka (BDT 120)</option>
@@ -129,11 +128,11 @@ export default function SellerWorkbench() {
                 {shown.zoneSourceMessageId && <span className="small muted"> from “{msgText(shown.zoneSourceMessageId)}”</span>}
               </div>
               {(() => { const t = draftTotals(ws, shown); return (
-                <div style={{ marginTop: 8 }}>
-                  <div>Subtotal {bdt(t.subtotal)} · Delivery {shown.zone ? bdt(t.shipping) : "—"}{shown.resellerCode && <> · Reseller {shown.resellerCode} (commission {bdt(t.commission)})</>}</div>
-                  <div style={{ fontSize: 18 }}><strong>Total {bdt(t.total)}</strong></div>
+                <div style={{ marginTop: 12 }}>
+                  <div className="small num">Subtotal {bdt(t.subtotal)} · Delivery {shown.zone ? bdt(t.shipping) : "—"}{shown.resellerCode && <> · Reseller {shown.resellerCode} (commission {bdt(t.commission)})</>}</div>
+                  <div className="total-line">Total {bdt(t.total)}</div>
                 </div>); })()}
-              <div className="row" style={{ marginTop: 10 }}>
+              <div className="row" style={{ marginTop: 12 }}>
                 <button className="btn" onClick={approve} disabled={!!blocker && shown.status !== "confirmed"} aria-describedby="approve-reason">
                   {shown.status === "confirmed" ? "Confirm again (idempotent)" : "Approve order"}
                 </button>

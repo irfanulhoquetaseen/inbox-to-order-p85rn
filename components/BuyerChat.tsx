@@ -29,7 +29,7 @@ export function ModeBadge({ m }: { m: Message }) {
 }
 
 export default function BuyerChat() {
-  const { ws, mutate, ai, lang, setLang } = useWorkspace();
+  const { ws, mutate, ai, lang } = useWorkspace();
   const [convId, setConvId] = useState("c-messenger");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,22 +55,19 @@ export default function BuyerChat() {
   return (
     <div className="grid-2">
       <section aria-label="Buyer chat">
-        <div className="spread" style={{ marginBottom: 8 }}>
+        <div className="spread" style={{ marginBottom: 12 }}>
           <div className="tabs" role="tablist" aria-label="Channel">
             {ws?.conversations.map((c) => (
               <button key={c.id} role="tab" aria-selected={c.id === convId} onClick={() => setConvId(c.id)}>{c.channel === "messenger" ? "Messenger" : "WhatsApp"}</button>
             ))}
           </div>
-          <div className="row">
-            <button className="btn ghost small" onClick={() => setLang(en ? "bn" : "en")}>{en ? "বাংলা" : "English"}</button>
-            <ResetButton />
-          </div>
+          <ResetButton />
         </div>
         <div className="chat">
           <div className="chat-head">
             <div className="spread">
               <div><strong>{SHOP.nameBn}</strong> <span className="small">· {SHOP.nameEn}</span></div>
-              <span className="chip" style={{ background: "#fff" }}>{ai.mode === "live" ? "Live AI" : "Rules mode"}</span>
+              <span className="chip" style={{ background: "rgba(255,255,255,.14)", color: "#fff", borderColor: "rgba(255,255,255,.3)" }}>{ai.mode === "live" ? "Live AI" : "Rules mode"}</span>
             </div>
             <div className="spread small" style={{ marginTop: 4 }}>
               <span>{en ? "You're chatting with an AI assistant. Orders are confirmed by the seller." : "আপনি একটি AI সহকারীর সাথে কথা বলছেন। অর্ডার বিক্রেতা কনফার্ম করেন।"}</span>
@@ -95,7 +92,7 @@ export default function BuyerChat() {
             {busy && <div className="bubble assistant muted">…</div>}
           </div>
           {lastQuick && lastQuick.length > 0 && (
-            <div className="quick" style={{ padding: "6px 8px", background: "#fff" }}>
+            <div className="quick" style={{ padding: "8px 12px", background: "var(--surface)", borderTop: "1px solid var(--line)" }}>
               {lastQuick.map((q) => <button key={q} onClick={() => send(q)} disabled={busy}>{q}</button>)}
             </div>
           )}
@@ -111,7 +108,7 @@ export default function BuyerChat() {
       <section aria-label="Order summary and samples" className="grid" style={{ alignContent: "start" }}>
         {draft && ws && (
           <div className="card">
-            <div className="spread"><h3 style={{ margin: 0 }}>{en ? "Order summary" : "অর্ডার সারাংশ"}</h3><span className={`chip ${draft.status === "ready" ? "green" : draft.status === "blocked" ? "red" : "amber"}`}>{draft.status} · rev {draft.revision}</span></div>
+            <div className="card-head"><h3>{en ? "Order summary" : "অর্ডার সারাংশ"}</h3><span className={`chip ${draft.status === "ready" ? "green" : draft.status === "blocked" ? "red" : "amber"}`}>{draft.status} · rev {draft.revision}</span></div>
             <ul>
               {draft.lines.map((l, i) => (
                 <li key={i}>{variantLabel(l.variantId, lang)} ×{l.qty} — {bdt((VARIANTS.find((v) => v.id === l.variantId)?.price ?? 0) * l.qty)}{l.issue && <div className="chip red">{issueText(lang, l)}</div>}</li>
@@ -131,7 +128,7 @@ export default function BuyerChat() {
           <p className="small muted">Step 5: approve in the <Link href="/demo-admin">seller workbench</Link>; approving twice returns the same reference.</p>
         </div>
         <div className="card">
-          <div className="spread"><h3 style={{ margin: 0 }}>My data</h3><button className="btn ghost small" onClick={() => setShowData(!showData)} aria-expanded={showData}>{showData ? "Hide" : "View"}</button></div>
+          <div className="spread"><h3 style={{ margin: 0 }}>{en ? "My data" : "আমার ডেটা"}</h3><button className="btn ghost small" onClick={() => setShowData(!showData)} aria-expanded={showData}>{showData ? "Hide" : "View"}</button></div>
           {showData && (memory ? (
             <div className="small">
               <p>Preferred size: {memory.preferredSize ?? "—"} · Zone: {memory.zone ?? "—"} · Last order: {memory.lastOrderRef ?? "—"}</p>

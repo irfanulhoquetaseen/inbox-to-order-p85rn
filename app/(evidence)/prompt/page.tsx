@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -18,7 +19,7 @@ export default async function PromptPage() {
   const text = await loadPrompt();
   return (
     <div className="container">
-      <h1>Master prompt</h1>
+      <PageHeader eyebrowEn="Governance" eyebrowBn="গভর্ন্যান্স" en="Master prompt" bn="মাস্টার প্রম্পট" />
       <p className="muted">The exact master prompt used to build this project, served verbatim as text.</p>
       {text === null ? (
         <div className="notice">

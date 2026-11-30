@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
 import { AGENT_CARDS } from "@/lib/agents/cards";
 import HealthStatus from "@/components/evidence/HealthStatus";
@@ -21,7 +22,7 @@ const ROADMAP: { name: string; detail: string }[] = [
 export default function ArchitecturePage() {
   return (
     <div className="container">
-      <h1>Architecture</h1>
+      <PageHeader eyebrowEn="Governance" eyebrowBn="গভর্ন্যান্স" en="Architecture" bn="আর্কিটেকচার" />
       <p className="muted">
         Buyer messages flow through an Orchestrator to specialised agents. Models only interpret; a deterministic Validator
         checks every claim against verified data, and nothing becomes an order without seller approval. Order, stock and

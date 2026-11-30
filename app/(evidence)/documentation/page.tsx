@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
 import { ROUTES } from "@/lib/routes";
 import { TEST_RESULTS, EVAL_RESULTS, DEPLOY_INFO } from "@/lib/results";
@@ -22,7 +23,7 @@ const COMMANDS: { cmd: string; what: string }[] = [
 export default function DocumentationPage() {
   return (
     <div className="container">
-      <h1>Documentation</h1>
+      <PageHeader eyebrowEn="Governance" eyebrowBn="গভর্ন্যান্স" en="Documentation" bn="ডকুমেন্টেশন" />
       <p className="muted">How to run Inbox to Order, how it is configured, what has been measured, and its known limits.</p>
 
       <h2>Setup and commands</h2>
