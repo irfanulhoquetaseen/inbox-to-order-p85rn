@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import { WorkspaceProvider } from "@/components/useWorkspace";
+import { SiteFooter, SkipLink } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Inbox to Order — AI co-pilot for home-based social sellers",
+  title: "Inbox to Order — chats to seller-approved orders",
   description: "Turns Messenger/WhatsApp conversations into verified, seller-approved orders. Demo with fictional shop data.",
 };
 export const viewport: Viewport = { themeColor: "#f6f3ec", width: "device-width", initialScale: 1 };
@@ -19,10 +20,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <WorkspaceProvider>
-          <a href="#main" className="skip">Skip to content</a>
+          <SkipLink />
           <Nav />
           <main id="main">{children}</main>
-          <footer className="site-footer"><div className="container small muted" style={{ paddingTop: 20, paddingBottom: 32 }}>Demo with fictional data (Naksha Studio). AI assistant replies are labelled Live AI / Rules / Seller. Every order needs seller approval.</div></footer>
+          <SiteFooter />
         </WorkspaceProvider>
       </body>
     </html>

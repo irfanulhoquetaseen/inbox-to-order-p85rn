@@ -2,36 +2,40 @@
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { TEST_RESULTS, EVAL_RESULTS } from "@/lib/results";
-import { DELIVERY_FEE, VARIANTS, bdt } from "@/lib/domain";
+import { DELIVERY_FEE, VARIANTS, variantLabel } from "@/lib/domain";
+import { money, num, statusLabel, type Lang } from "@/components/i18n";
 import { NAV_GROUPS } from "@/components/Nav";
 import { useWorkspace } from "@/components/useWorkspace";
 
 const price = (id: string) => VARIANTS.find((v) => v.id === id)?.price ?? 0;
 
 /** Static rendering of the fixed demo scenario (steps 1 and 4), with prices taken from the catalog. */
-function DemoFrame() {
-  const lines = [{ id: "BLACK-M", label: "Linen Kurti — Black M" }, { id: "NAVY-L", label: "Linen Kurti — Navy L" }];
+function DemoFrame({ lang }: { lang: Lang }) {
+  const en = lang === "en";
+  const t = (e: string, b: string) => (en ? e : b);
+  const m = (x: number) => money(x, lang);
+  const lines = [{ id: "BLACK-M" }, { id: "NAVY-L" }];
   const subtotal = lines.reduce((s, l) => s + price(l.id), 0);
   const ship = DELIVERY_FEE.outside;
   return (
-    <div className="app-frame" aria-label="Preview of the fixed demo scenario in the seller workbench">
-      <div className="bar"><i /><i /><i /><span>Seller workbench · fixed demo scenario</span></div>
+    <div className="app-frame" aria-label={t("Preview of the fixed demo scenario in the seller workbench", "সেলার ওয়ার্কবেঞ্চে নির্দিষ্ট ডেমো দৃশ্যের প্রিভিউ")}>
+      <div className="bar"><i /><i /><i /><span>{t("Seller workbench · fixed demo scenario", "বিক্রেতার ওয়ার্কবেঞ্চ · নির্দিষ্ট ডেমো দৃশ্য")}</span></div>
       <div className="split">
-        <div className="pane" lang="bn">
-          <div className="bubble buyer">apu কালো M আছে? outside Dhaka delivery koto?</div>
-          <div className="bubble assistant">লিনেন কুর্তি — কালো M — দাম ৳৭৯০, স্টকে ১টি আছে। ঢাকার বাইরে ডেলিভারি চার্জ ৳১২০।<div className="meta"><span className="chip">Rules</span><span>Order Agent</span></div></div>
-          <div className="bubble buyer">একটা M, একটা L হবে</div>
-          <div className="bubble assistant">কালো L: স্টকে নেই। বিকল্প: নেভি L (স্টক ২) — নেবেন?<div className="meta"><span className="chip">Rules</span><span>Order Agent</span></div></div>
-          <div className="bubble buyer">ঠিক আছে, L নেভি দিন</div>
+        <div className="pane">
+          <div className="bubble buyer" lang="bn">apu কালো M আছে? outside Dhaka delivery koto?</div>
+          <div className="bubble assistant" lang={lang}>{t(`Linen Kurti — Black M — price ${m(price("BLACK-M"))}, 1 in stock. Delivery outside Dhaka is ${m(ship)}.`, `লিনেন কুর্তি — কালো M — দাম ${m(price("BLACK-M"))}, স্টকে ${num(1, "bn")}টি আছে। ঢাকার বাইরে ডেলিভারি চার্জ ${m(ship)}।`)}<div className="meta"><span className="chip">{statusLabel("rules", lang)}</span><span>Order Agent</span></div></div>
+          <div className="bubble buyer" lang="bn">একটা M, একটা L হবে</div>
+          <div className="bubble assistant" lang={lang}>{t("Black L: out of stock. Alternative: Navy L (2 in stock) — would you like it?", `কালো L: স্টকে নেই। বিকল্প: নেভি L (স্টক ${num(2, "bn")}) — নেবেন?`)}<div className="meta"><span className="chip">{statusLabel("rules", lang)}</span><span>Order Agent</span></div></div>
+          <div className="bubble buyer" lang="bn">ঠিক আছে, L নেভি দিন</div>
         </div>
         <div className="pane">
-          <div className="spread"><strong style={{ fontSize: 14 }}>Order draft</strong><span className="chip green">ready · rev 3</span></div>
-          {lines.map((l) => <div className="line" key={l.id}><span>{l.label} ×1</span><span>{bdt(price(l.id))}</span></div>)}
-          <div className="line"><s>Linen Kurti — Black L</s><span className="chip red">out of stock</span></div>
-          <div className="line"><span>Delivery, outside Dhaka</span><span>{bdt(ship)}</span></div>
-          <div className="spread" style={{ marginTop: 6 }}><span className="small muted">Total</span><span className="total-line">{bdt(subtotal + ship)}</span></div>
-          <div className="fake-btn" aria-hidden="true">Approve order</div>
-          <span className="small muted">Nothing is confirmed until the seller approves.</span>
+          <div className="spread"><strong style={{ fontSize: 14 }}>{t("Order draft", "অর্ডার ড্রাফট")}</strong><span className="chip green">{statusLabel("ready", lang)} · {t("rev", "রিভিশন")} {num(3, lang)}</span></div>
+          {lines.map((l) => <div className="line" key={l.id}><span>{variantLabel(l.id, lang)} ×{num(1, lang)}</span><span className="nowrap">{m(price(l.id))}</span></div>)}
+          <div className="line"><s>{variantLabel("BLACK-L", lang)}</s><span className="chip red">{t("out of stock", "স্টকে নেই")}</span></div>
+          <div className="line"><span>{t("Delivery, outside Dhaka", "ডেলিভারি, ঢাকার বাইরে")}</span><span className="nowrap">{m(ship)}</span></div>
+          <div className="spread" style={{ marginTop: 6 }}><span className="small muted">{t("Total", "মোট")}</span><span className="total-line">{m(subtotal + ship)}</span></div>
+          <div className="fake-btn" aria-hidden="true">{t("Approve order", "অর্ডার অনুমোদন দিন")}</div>
+          <span className="small muted">{t("Nothing is confirmed until the seller approves.", "বিক্রেতা অনুমোদন না দেওয়া পর্যন্ত কিছুই কনফার্ম হয় না।")}</span>
         </div>
       </div>
     </div>
@@ -61,12 +65,12 @@ export default function Home() {
               <Link className="btn outline-light" href="/demo-admin">{en ? "Open the seller workbench" : "বিক্রেতার ওয়ার্কবেঞ্চ খুলুন"}</Link>
             </div>
             <div className="hero-facts">
-              <div><strong>{TEST_RESULTS.passed}/{TEST_RESULTS.passed + TEST_RESULTS.failed}</strong>{en ? "unit tests passing" : "ইউনিট টেস্ট পাস"}</div>
-              <div><strong>{evalCorrect}/{EVAL_RESULTS.total}</strong>{en ? "rules eval, in-sample" : "রুলস ইভাল (ইন-স্যাম্পল)"}</div>
-              <div><strong>3</strong>{en ? "languages: Bangla, Banglish, English" : "ভাষা: বাংলা, বাংলিশ, ইংরেজি"}</div>
+              <div><strong>{num(TEST_RESULTS.passed, lang)}/{num(TEST_RESULTS.passed + TEST_RESULTS.failed, lang)}</strong>{en ? "unit tests passing" : "ইউনিট টেস্ট পাস"}</div>
+              <div><strong>{num(evalCorrect, lang)}/{num(EVAL_RESULTS.total, lang)}</strong>{en ? "rules eval, in-sample" : "রুলস ইভাল (ইন-স্যাম্পল)"}</div>
+              <div><strong>{num(3, lang)}</strong>{en ? "languages: Bangla, Banglish, English" : "ভাষা: বাংলা, বাংলিশ, ইংরেজি"}</div>
             </div>
           </div>
-          <DemoFrame />
+          <DemoFrame lang={lang} />
         </div>
       </section>
 
@@ -89,7 +93,7 @@ export default function Home() {
               <div key={g.id}>
                 <h3>{en ? g.en : g.bn}</h3>
                 <ul>{g.items.map((i) => (
-                  <li key={i.href}><Link href={i.href}><span className="t">{en ? i.en : i.bn}<code>{i.href}</code></span><span className="d">{purpose(i.href)}</span></Link></li>
+                  <li key={i.href}><Link href={i.href}><span className="t">{en ? i.en : i.bn}<code>{i.href}</code></span><span className="d">{en ? purpose(i.href) : i.dBn}</span></Link></li>
                 ))}</ul>
               </div>
             ))}

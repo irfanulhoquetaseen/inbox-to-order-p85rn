@@ -102,3 +102,13 @@ A skip link ("Skip to content" → `#main`) is the first focusable element.
 - Transitions run 0.1–0.15s on colour, border, shadow and transform only (never `all`). There is no scroll or entrance animation in the product app. `prefers-reduced-motion` turns transitions off.
 - Focus: `:focus-visible` gives a 3px blue ring; inputs get a border plus a 3px glow. Tap targets are at least 40px (48px in the mobile menu).
 - Each page has exactly one `h1`, and headings go down one level at a time. Icon-only buttons carry an `aria-label`.
+
+## 8. Language and numbers
+
+- Every UI string has an English and a Bangla form; components pick one with `lang` from `useWorkspace()`.
+- Numbers go through `components/i18n.ts`: `num()` and `money()` give `৳১,৭০০` in Bangla and `BDT 1,700` in English. `dateTime()` uses `Intl.DateTimeFormat` (24-hour in Bangla). `statusLabel()` translates status values. SKU codes, refs and trace IDs are never translated.
+- Text generated in code (briefs, blockers) passes through `localizeText()`; buyer messages and agent replies are shown as written.
+
+## 9. Destructive actions
+
+There is no `window.confirm()`. Use `ConfirmButton`: the first click shows the question inline with a red **Yes, …** button and **Cancel**. Focus moves to Cancel, Escape closes it, and focus returns to the trigger.

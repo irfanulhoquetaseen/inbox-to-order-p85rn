@@ -284,3 +284,36 @@ pre.code { background: #17201b; color: #e4ebe6; padding: var(--s-4); border-radi
 .story-head h1:lang(bn) { line-height: 1.25; letter-spacing: 0; }
 .wb th { white-space: normal; }
 label.row { flex-wrap: nowrap; align-items: flex-start; } label.row input[type="checkbox"] { margin-top: 2px; flex: none; }
+
+/* ---------- Polish pass ---------- */
+.nowrap { white-space: nowrap; }
+
+/* Draft table: main row (SKU, qty, stock, remove) plus a full-width sub-row for issue, alternatives and source message. */
+.draft-table table { table-layout: fixed; }
+.draft-table th, .draft-table td { padding: 8px 10px; vertical-align: middle; }
+.draft-table select { width: 100%; max-width: 100%; }
+.draft-table tbody tr:hover td { background: transparent; }
+.draft-table tbody + tbody tr:first-child td { border-top: 1px solid var(--line-strong); }
+.draft-table tr.sub-row td { padding-top: 0; border-bottom: 0; }
+.draft-table tbody.changed td { background: #fdf6d3; }
+.draft-table tbody.changed tr td:first-child { box-shadow: inset 3px 0 0 #d9a514; }
+.draft-table .remove-cell { text-align: right; padding-left: 0; padding-right: 8px; }
+.source-msg { font-size: var(--fs-sm); line-height: 1.55; overflow-wrap: anywhere; color: var(--ink-2); }
+.source-msg q { quotes: "“" "”"; }
+.btn.icon { width: 32px; min-width: 32px; padding: 0; justify-content: center; }
+
+/* Inline confirmation instead of window.confirm() */
+.confirm-inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); background: var(--bad-soft); border: 1px solid var(--bad-line); border-radius: var(--r-md); max-width: 100%; }
+.confirm-inline .q { font-size: var(--fs-sm); color: var(--ink); font-weight: 500; flex: 1 1 200px; min-width: 0; }
+
+/* Audit table: REF and TRACE stay on one line, truncated, full value in the title tooltip */
+.audit-id { display: block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+td.cell-id { white-space: nowrap; }
+
+/* Mobile buyer chat: the chat grows with the page and the composer sticks to the bottom of the screen */
+@media (max-width: 767px) {
+  .chat { height: auto; min-height: 0; overflow: visible; }
+  .chat-head { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .chat-body { overflow: visible; min-height: 240px; }
+  .chat-foot { position: sticky; bottom: 0; z-index: 5; border-radius: 0 0 var(--r-lg) var(--r-lg); box-shadow: 0 -6px 16px rgba(27, 33, 29, .08); padding-bottom: env(safe-area-inset-bottom); background: var(--surface); }
+}
