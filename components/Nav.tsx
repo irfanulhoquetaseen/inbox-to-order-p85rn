@@ -58,7 +58,7 @@ export default function Nav() {
   return (
     <header className="topbar">
       <div className="topbar-inner" ref={ref}>
-        <Link href="/" className="brand" translate="no"><span className="brand-mark" aria-hidden="true" />Inbox to Order</Link>
+        <Link href="/" className="brand" translate="no"><svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#14532d" /><path d="M14 10h36a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H29l-11 9v-9h-4a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#f6f3ec" /><path d="M32 17l12 5.500v11L32 39 20 33.500v-11z" fill="#14532d" /><path d="M20 22.500L32 28l12-5.500M32 28v11" fill="none" stroke="#f6f3ec" strokeWidth="2.200" strokeLinejoin="round" strokeLinecap="round" /><circle cx="49" cy="49" r="10" fill="#f6f3ec" stroke="#14532d" strokeWidth="3" /><path d="M44.500 49l3.500 3.500 6-7" fill="none" stroke="#14532d" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" /></svg>Inbox to Order</Link>
         <nav className="navgroups" aria-label={en ? "Main" : "প্রধান মেনু"}>
           {NAV_GROUPS.map((g) => (
             <div className="navgroup" key={g.id}>

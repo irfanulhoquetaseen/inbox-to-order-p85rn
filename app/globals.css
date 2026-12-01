@@ -70,8 +70,7 @@ code, kbd { font-family: var(--font-mono); font-size: .92em; background: var(--s
 .topbar-inner { max-width: var(--wrap); height: 100%; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; gap: var(--s-4); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; flex: none; }
-.brand-mark::before { content: ""; width: 12px; height: 9px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -2px); }
+.brand-mark { width: 32px; height: 32px; flex: none; display: block; }
 .navgroups { display: none; align-items: center; gap: 2px; margin-left: var(--s-2); }
 .navgroup { position: relative; }
 .navbtn { appearance: none; border: 0; background: transparent; font: inherit; font-size: var(--fs-md); font-weight: 500; color: var(--ink-2); padding: 8px 12px; border-radius: var(--r-md); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; transition: background-color .15s, color .15s; }
