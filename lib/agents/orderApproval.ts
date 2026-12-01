@@ -2,6 +2,8 @@ import { DELIVERY_FEE, RESELLERS, nowIso, rid, variantById, type Order, type Wor
 import { addAudit } from "../audit";
 import { getConversation, summarizeLines, validateLines } from "./order";
 
+const bnDigits = (n: number | string) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+
 export type ApproveResult =
   | { ok: true; order: Order; duplicate: boolean }
   | { ok: false; code: "not_found" | "stale_revision" | "not_ready" | "stock" | "zone" | "empty"; reason: string; latestRevision?: number };
@@ -86,7 +88,7 @@ export function approveDraft(ws: Workspace, draftId: string, revision: number, t
   c.messages.push({
     id: rid("M-", 10), conversationId: c.id, channel: c.channel, role: "seller", mode: "seller", kbRefs: [], at: nowIso(), agent: "Order Agent",
     text: bn
-      ? `✅ অর্ডার কনফার্ম হয়েছে! অর্ডার নম্বর: ${order.ref}\nমোট: ৳${order.total.toLocaleString("en-US")} (ডেলিভারি ৳${shipping} সহ)। পেমেন্ট: ক্যাশ অন ডেলিভারি / বিকাশ / নগদ।`
+      ? `✅ অর্ডার কনফার্ম হয়েছে! অর্ডার নম্বর: ${order.ref}\nমোট: ৳${bnDigits(order.total.toLocaleString("en-US"))} (ডেলিভারি ৳${bnDigits(shipping)} সহ)। পেমেন্ট: ক্যাশ অন ডেলিভারি / বিকাশ / নগদ।`
       : `✅ Order confirmed! Reference: ${order.ref}\nTotal: BDT ${order.total.toLocaleString("en-US")} (incl. delivery BDT ${shipping}). Payment: COD / bKash / Nagad.`,
   });
   addAudit(ws, { type: "buyer_confirmation_sent", agent: "Order Agent", role: "seller", mode: "seller", ref: order.ref, traceId });
